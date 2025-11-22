@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quiz 30 Câu</title>
+<style>
+  body { margin:0; font-family:'Arial', sans-serif; }
+
+  /* Intro full screen */
+  #intro {
+    position: relative;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    text-align:center;
+  }
+
+  /* Video background */
+  #intro video {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    min-width:100%;
+    min-height:100%;
+    width:auto;
+    height:auto;
+    z-index:-1;
+    filter: brightness(0.6);
+  }
+
+  /* Chữ neon */
+  .neon {
+    font-size:60px;
+    text-shadow: 0 0 5px #ff88ff, 0 0 10px #ff88ff, 0 0 20px #ff88ff;
+    animation: flicker 1.5s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0%,19%,21%,23%,25%,54%,56%,100% { opacity:1; }
+    20%,22%,24%,55% { opacity:0.4; }
+  }
+
+  /* Button */
+  button {
+    margin-top:30px;
+    padding:15px 40px;
+    font-size:24px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background: linear-gradient(45deg,#ff8,#f0f);
+    color:#111;
+    box-shadow: 0 0 20px #ff8;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #ff8;
+  }
+
+  /* Quiz placeholder */
+  #quiz { 
+    display:none; 
+    padding:50px; 
+    text-align:center; 
+    background:#111; 
+    color:#fff; 
+    min-height:100vh; 
+  }
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div id="intro">
+  <!-- Video background -->
+  <video autoplay muted loop>
+    <source src="tulip.mp4" type="video/mp4">
+  </video>
+
+  <h1 class="neon">🌷 Thử Thách 30 Câu 🌷</h1>
+  <p>Hãy sẵn sàng cho quiz và âm nhạc!</p>
+
+  <!-- Button -->
+  <button onclick="startQuiz()">Bắt đầu Quiz</button>
+
+  <!-- Nhạc nền ngắn -->
+  <audio id="introMusic" loop>
+    <source src="gui-em-short.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ audio.
+  </audio>
+</div>
+
+<!-- Quiz placeholder -->
+<div id="quiz">
+  <h2>Quiz sẽ hiện ra ở đây</h2>
+</div>
+
+<script>
+function startQuiz(){
+  // Ẩn intro
+  document.getElementById("intro").style.display = "none";
+  // Hiện quiz
+  document.getElementById("quiz").style.display = "block";
+  
+  // Phát nhạc (nếu muốn nhạc tiếp tục trong quiz)
+  const introMusic = document.getElementById("introMusic");
+  if(introMusic){ introMusic.play(); }
+
+  // TODO: showQuestion(); thêm quiz thật
+}
+</script>
+
+</body>
+</html>
